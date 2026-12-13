@@ -12,15 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0b424421065aea4886f98295172ff66, type: 3}
   m_Name: Topka_Projectile_2
   m_EditorClassIdentifier: Assembly-CSharp::BossActionData
-  attackName: projectile2
+  attackName: Projectile2
   minDistance: 0
-  maxDistance: 3.4028235e+38
-  cooldown: 10
+  maxDistance: 5
+  cooldown: 1
   windUpDuration: 2
   actionDuration: 2
-  recoverDuration: 4
-  weigth: 12
-  preferredRange: 6
+  recoverDuration: 2
+  weigth: 1
+  preferredRange: 4
   windUpName: Projectile2_wind_up
   actionName: Projectile2_attack
   projectile: {fileID: 5577520999214044805, guid: c35e15cc62121f44fb3f6698ef2eb149, type: 3}
+  shouldBossRotate: 0

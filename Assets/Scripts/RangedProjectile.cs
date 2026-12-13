@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 public class RangedProjectile : MonoBehaviour
@@ -55,8 +54,7 @@ public class RangedProjectile : MonoBehaviour
         speed = newSpeed;
     }
 
-
-    private void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag(target))
         {
@@ -72,7 +70,7 @@ public class RangedProjectile : MonoBehaviour
                 HealthbarManager healthbar = collision.gameObject.GetComponentInChildren<HealthbarManager>();
                 if(healthbar != null)
                 {
-                    Debug.Log($"Health manager detected. {collision.gameObject.name} took: {damage} points of damage");
+                    // Debug.Log($"Health manager detected. {collision.gameObject.name} took: {damage} points of damage");
                     healthbar.takeDamage(damage);
                 }
             }
@@ -93,8 +91,8 @@ public class RangedProjectile : MonoBehaviour
             
             if(impactPariclePrefab != null)
             {
-                ContactPoint2D contact = collision.contacts[0];
-                Vector2 spawnPos = contact.point;
+                ColliderDistance2D contact = collision.Distance(GetComponent<Collider2D>());
+                Vector2 spawnPos = collision.transform.position;
 
                 Quaternion spawnRotation = Quaternion.FromToRotation(Vector3.up, contact.normal);
 
@@ -109,5 +107,6 @@ public class RangedProjectile : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+   
     }
 }

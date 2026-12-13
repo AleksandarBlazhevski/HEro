@@ -10,17 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b424421065aea4886f98295172ff66, type: 3}
-  m_Name: Topka_Melee2
+  m_Name: Topkja_Projectile_3
   m_EditorClassIdentifier: Assembly-CSharp::BossActionData
-  attackName: Melee2
+  attackName: Plasma1
   minDistance: 0
   maxDistance: 3.4028235e+38
   cooldown: 2
-  windUpDuration: 2
-  actionDuration: 2
+  windUpDuration: 1
+  actionDuration: 0.5
   recoverDuration: 2
-  weigth: 10
-  preferredRange: 2
-  windUpName: Melee2_wind_up
-  actionName: Melee2_attack
-  projectile: {fileID: 1166273647989438408, guid: b760367ca94bd9e4e92e6ff0c376e851, type: 3}
+  weigth: 2
+  preferredRange: 1.5
+  windUpName: Plasma1_wind_up
+  actionName: Plasma1_attack
+  projectile: {fileID: 2013688914099968533, guid: 396bff0305578df40886fa8f0118653f, type: 3}
+  shouldBossRotate: 1

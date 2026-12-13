@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8950491044784841188}
   - component: {fileID: 1526928947813374145}
   - component: {fileID: -3226091688309229817}
+  - component: {fileID: 5211773045221673494}
   m_Layer: 0
   m_Name: TopkaProjectile2
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 5577520999214044805}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.03008, y: -0.91498, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -124,7 +125,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -146,7 +147,7 @@ MonoBehaviour:
   timeToLive: 4
   damage: 20
   isBlokedByWalls: 1
-  shouldPersist: 0
+  shouldPersist: 1
   target: Player
   impactPariclePrefab: {fileID: 0}
   audioSource: {fileID: 0}
@@ -177,3 +178,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &5211773045221673494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5577520999214044805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd92c4282816d6438de9da2843b1aa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  spawnProjectilesPrefab: {fileID: 8269455972844174884, guid: 7fc0efc741416c1479cc1efa6227ef39, type: 3}
+  totalNumProjectiles: 16
+  type: 1
+  shouldPersists: 0
+  explodeTime: 1
+  timer: 0
+  exploded: 0

@@ -15,7 +15,7 @@ public class BossController : MonoBehaviour
     NavMeshAgent agent;
 
     [Header("Base")]
-    // [SerializeField] float currentHealth = 100;
+
     [SerializeField] public Transform target = null;
     [SerializeField] string state = "";
     [SerializeField] float staggerCoef = 0.1f;
@@ -50,6 +50,7 @@ public class BossController : MonoBehaviour
         {
             lookAtTarget();
         }
+        chaseDistance = calcChaseDistance();
     }
 
     void FixedUpdate()
@@ -66,6 +67,11 @@ public class BossController : MonoBehaviour
             if(staggerValue < 0) staggerValue = 0;
         }
         
+    }
+
+    private float calcChaseDistance()
+    {
+        return actionController.getMaxRange();
     }
 
     public void takeDamage(float damage)
@@ -111,7 +117,7 @@ public class BossController : MonoBehaviour
 
         //States
         BaseState idleState = new BossIdleState(animator);
-        BaseState chaseState = new BossChaseState(this, animator, agent, chaseDistance);
+        BaseState chaseState = new BossChaseState(this, animator, agent);
         BaseState actionState = new BossActionState(this, animator, actionController);
         BaseState recoverState = new BossRecoverState(this, animator);
         BaseState staggerState = new BossStaggerState(animator);
@@ -123,8 +129,8 @@ public class BossController : MonoBehaviour
 
         At(idleState, actionState, new FuncPredicate(() => target != null && healthbarManager.CurrentHealth > 0));
         At(actionState, recoverState, new FuncPredicate(() => recoverTimer > 0));
-        At(actionState, chaseState, new FuncPredicate(() => target != null && recoverTimer <= 0 && chaseDistance < distanceToTarget));
-        At(chaseState, actionState, new FuncPredicate(() => target != null && recoverTimer <= 0 && chaseDistance > distanceToTarget));
+        At(actionState, chaseState, new FuncPredicate(() => target != null && recoverTimer <= 0 && calcChaseDistance() < distanceToTarget));
+        At(chaseState, actionState, new FuncPredicate(() => target != null && recoverTimer <= 0 && calcChaseDistance() > distanceToTarget));
         At(recoverState, actionState, new FuncPredicate(() => recoverTimer <= 0));
         At(recoverState, idleState, new FuncPredicate(() => target == null && recoverTimer <= 0));
         At(recoverState, staggerState, new FuncPredicate(() => staggerValue > 1f)); //todo value

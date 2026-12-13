@@ -52,23 +52,27 @@ public class BossActionController : MonoBehaviour
         foreach (BossAction action in actionList)
         {
             float score = action.calculateScore(distance);
-            if(score > bestScore)
+            if(score == 0)
+            {
+                continue;
+            }
+
+            if(score >= bestScore)
             {
                 selectedAction = action;
                 bestScore = score;
             }
         }
-        // Debug.Log($"Best score: {bestScore}");
         return selectedAction;
     }
 
     internal void spawnProjectile(GameObject projectile)
     {
-        Vector2 direction =
-            (controller.target.position - transform.position).normalized;
+        Vector2 direction = (controller.target.position - transform.position).normalized;
 
-        float angle =
-            Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+            Debug.Log("Direction of attack " + direction + ", and angle " + angle);
 
         Instantiate(
             projectile,
@@ -76,5 +80,19 @@ public class BossActionController : MonoBehaviour
             Quaternion.Euler(0f, 0f, angle)
         );
 
+    }
+
+    internal float getMaxRange()
+    {
+        float maxActionRange = 0f;
+        foreach(BossAction action in actionList)
+        {
+            if(action.data.maxDistance > maxActionRange)
+            {
+                maxActionRange = action.data.maxDistance;
+            }
+        }
+
+        return maxActionRange;
     }
 }

@@ -15,4 +15,5 @@ public class BossActionData : ScriptableObject
     [SerializeField] public string windUpName;
     [SerializeField] public string actionName;
     [SerializeField] public GameObject projectile;
+    [SerializeField] public bool shouldBossRotate = false;
 }

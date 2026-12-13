@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 8269455972844174884}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.1968, y: -0.4186, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.05, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -124,12 +124,12 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.95}
-  m_Radius: 0.05
+  m_Radius: 0.1
 --- !u!114 &385530593490589667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29945b85263170f4eb4bfd1a323f5489, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedProjectile
-  speed: 1
+  speed: 3
   timeToLive: 2
   damage: 40
   isBlokedByWalls: 1

@@ -299,6 +299,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 292951672084348912, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3433025033152977135, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -341,11 +345,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3957990559894981575, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
       propertyPath: maxHealth
-      value: 20
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 3957990559894981575, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
       propertyPath: currentHealth
-      value: 20
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 5633074709205116953, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
       propertyPath: m_AnchorMax.x
@@ -355,9 +359,29 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6945362709094008362, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
+      propertyPath: actionDataList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6945362709094008362, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
+      propertyPath: 'actionDataList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 61fabd65f3282aa4383438bfc2b6876b, type: 2}
+    - target: {fileID: 6945362709094008362, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
+      propertyPath: 'actionDataList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7f56dafcd98cd974fb85d805dba03a10, type: 2}
+    - target: {fileID: 6945362709094008362, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
+      propertyPath: 'actionDataList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 61fabd65f3282aa4383438bfc2b6876b, type: 2}
     - target: {fileID: 8200373525304042005, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
       propertyPath: m_Name
       value: Topka
+      objectReference: {fileID: 0}
+    - target: {fileID: 8618976576998292835, guid: 52900ac8f4fb4ae4d9d48561a3b9d651, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -662,6 +686,10 @@ PrefabInstance:
     - target: {fileID: 6363001347798227531, guid: a6bba68b196bb1d40b2b44fbbde60cf6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901616034371379424, guid: a6bba68b196bb1d40b2b44fbbde60cf6, type: 3}
+      propertyPath: maxHealth
+      value: 10000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

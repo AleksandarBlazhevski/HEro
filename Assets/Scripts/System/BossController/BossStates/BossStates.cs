@@ -19,12 +19,10 @@ public class BossChaseState : BaseState
 {
     NavMeshAgent agent;
     BossController controller;
-    float cheseDistance = 5;
-    public BossChaseState(BossController bossController, Animator animator, NavMeshAgent agent, float chaseDistance) : base(animator)
+    public BossChaseState(BossController bossController, Animator animator, NavMeshAgent agent) : base(animator)
     {
         this.agent = agent;
         this.controller = bossController;
-        this.cheseDistance = chaseDistance;
     }
 
     public override void onEnter()
@@ -59,16 +57,27 @@ public class BossActionState : BaseState
         controller.activateRotator();
         windUpTimer.Reset();
         currentAction = actionController.getActionFor(controller.getDistance());
-        // Debug.Log($"Attack selected {currentAction.data.actionName}");
-        animator.Play(currentAction.data.windUpName);
+        if(currentAction != null)
+        {
+            Debug.Log($"Attack selected {currentAction.data.actionName} with score {currentAction.calculateScore(controller.getDistance())}");
+            animator.Play(currentAction.data.windUpName);
+        }
+        else
+        {
+            Debug.Log("No action selected");
+        }
+
     }
 
     public override void update()
     {
         if (currentAction != null && windUpTimer.IsFinished(currentAction.data.windUpDuration))
         {
-            controller.deactivateRotator();
-            controller.setRecoverTimer(currentAction.data.recoverDuration);
+            if (!currentAction.data.shouldBossRotate)
+            {
+                controller.deactivateRotator();                
+            }
+            controller.setRecoverTimer(currentAction.data.recoverDuration + currentAction.data.actionDuration);
             performAction();
             
         }
@@ -96,7 +105,7 @@ public class BossRecoverState : BaseState
 
     public override void onEnter()
     {
-        animator.Play("Recover");
+        // animator.Play("Recover");
     }
 
     public override void update()
