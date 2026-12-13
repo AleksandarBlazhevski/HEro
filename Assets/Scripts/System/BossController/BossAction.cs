@@ -49,7 +49,7 @@ public class BossAction
         cooldownTimer = data.cooldown;
         if(data.projectile != null)
         {
-            actionController.spawnProjectile(data.projectile);
+            actionController.spawnProjectile(data);
         }
     }
 

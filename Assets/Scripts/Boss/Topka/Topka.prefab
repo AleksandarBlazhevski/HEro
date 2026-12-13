@@ -50,6 +50,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   offset: -90
+  angularSpeed: 180
+  target: {fileID: 0}
 --- !u!1 &1344649964049670613
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,8 +719,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthbarManager
   slider: {fileID: 7114403808951091999}
-  maxHealth: 100
-  currentHealth: 100
+  maxHealth: 10000
+  currentHealth: 10000
 --- !u!1 &8029587807259585542
 GameObject:
   m_ObjectHideFlags: 0
@@ -879,6 +881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossActionController
   actionDataList:
+  - {fileID: 11400000, guid: 61fabd65f3282aa4383438bfc2b6876b, type: 2}
   - {fileID: 11400000, guid: 7f56dafcd98cd974fb85d805dba03a10, type: 2}
   firePoint: {fileID: 2758107532918621856}
 --- !u!95 &292951672084348912

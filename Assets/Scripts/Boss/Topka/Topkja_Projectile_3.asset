@@ -14,14 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossActionData
   attackName: Plasma1
   minDistance: 0
-  maxDistance: 3.4028235e+38
-  cooldown: 2
+  maxDistance: 4
+  cooldown: 8
   windUpDuration: 1
-  actionDuration: 0.5
+  actionDuration: 5
   recoverDuration: 2
   weigth: 2
-  preferredRange: 1.5
+  preferredRange: 3
   windUpName: Plasma1_wind_up
   actionName: Plasma1_attack
   projectile: {fileID: 2013688914099968533, guid: 396bff0305578df40886fa8f0118653f, type: 3}
-  shouldBossRotate: 1
+  timeToLive: 5
+  attachable: 1
+  angularSpeed: 40
+  localPos: {x: 0, y: 0}

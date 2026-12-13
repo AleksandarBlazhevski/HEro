@@ -14,6 +14,11 @@ public class BossActionData : ScriptableObject
     [SerializeField] public float preferredRange = 2f;
     [SerializeField] public string windUpName;
     [SerializeField] public string actionName;
+    [Header("Projectile")]
     [SerializeField] public GameObject projectile;
-    [SerializeField] public bool shouldBossRotate = false;
+    [SerializeField] public float timeToLive = 1f;
+    [Header("Rotation")]
+    [SerializeField] public bool attachable = false;
+    [SerializeField] public float angularSpeed = 50;
+    [SerializeField] public Vector2 localPos = Vector2.zero;
 }

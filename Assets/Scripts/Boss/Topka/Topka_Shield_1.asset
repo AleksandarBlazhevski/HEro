@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b424421065aea4886f98295172ff66, type: 3}
+  m_Name: Topka_Shield_1
+  m_EditorClassIdentifier: Assembly-CSharp::BossActionData
+  attackName: Shield1
+  minDistance: 0
+  maxDistance: 3
+  cooldown: 10
+  windUpDuration: 1
+  actionDuration: 1
+  recoverDuration: 2
+  weigth: 1
+  preferredRange: 2
+  windUpName: 
+  actionName: 
+  projectile: {fileID: 3249794771566597188, guid: 087922168163568498b50007d7825e26, type: 3}
+  timeToLive: 10
+  attachable: 1
+  angularSpeed: 1
+  localPos: {x: 0, y: -0.9}

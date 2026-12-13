@@ -39,6 +39,7 @@ public class BossController : MonoBehaviour
         spriteRotator = GetComponentInChildren<SpriteRotator>();
         actionController = GetComponent<BossActionController>();
         target = GameObject.FindGameObjectWithTag("Player").transform;
+        spriteRotator.setTarget(target);
         initStates();
         
     }
@@ -46,10 +47,6 @@ public class BossController : MonoBehaviour
     void Update()
     {
         if(dummy) agent.destination = dummy.position;
-        if (spriteRotator.enabled)
-        {
-            lookAtTarget();
-        }
         chaseDistance = calcChaseDistance();
     }
 
@@ -92,7 +89,7 @@ public class BossController : MonoBehaviour
     public void lookAtTarget()
     {
         Vector2 direction = target.position - transform.position;
-        spriteRotator.lookAtDirection(direction);
+        spriteRotator.snapAtDirection(direction);
     }
 
     public void deactivateRotator()
@@ -103,6 +100,16 @@ public class BossController : MonoBehaviour
     public void activateRotator()
     {
         spriteRotator.enabled = true;
+    }
+
+    public void updateRotator(float angularSpeed)
+    {
+        spriteRotator.setSpeed(angularSpeed);
+    }
+
+    public void resetRotator()
+    {
+        spriteRotator.resetSpeed();
     }
 
     public void die()

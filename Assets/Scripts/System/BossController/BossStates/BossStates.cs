@@ -43,19 +43,25 @@ public class BossActionState : BaseState
     BossActionController actionController;
     BossController controller;
     BasicTimer windUpTimer;
+    BasicTimer actionTimer;
     BossAction currentAction = null;
+    bool performedAction = false;
     public BossActionState(BossController controller, Animator animator, BossActionController actionController) : base(animator)
     {
         this.actionController = actionController;
         this.controller = controller;
 
         windUpTimer = new BasicTimer();
+        actionTimer = new BasicTimer();
     }
 
     public override void onEnter()
     {
         controller.activateRotator();
         windUpTimer.Reset();
+        windUpTimer.activate();
+        actionTimer.Reset();
+        performedAction = false;
         currentAction = actionController.getActionFor(controller.getDistance());
         if(currentAction != null)
         {
@@ -71,27 +77,45 @@ public class BossActionState : BaseState
 
     public override void update()
     {
-        if (currentAction != null && windUpTimer.IsFinished(currentAction.data.windUpDuration))
+        if (currentAction == null) return;
+
+        if (!performedAction && windUpTimer.IsFinished(currentAction.data.windUpDuration))
         {
-            if (!currentAction.data.shouldBossRotate)
-            {
-                controller.deactivateRotator();                
-            }
-            controller.setRecoverTimer(currentAction.data.recoverDuration + currentAction.data.actionDuration);
             performAction();
-            
         }
+        if (actionTimer.IsFinished(currentAction.data.actionDuration))
+        {
+            activateRecoveryTimer();
+        }
+
         windUpTimer.Tick();
+        actionTimer.Tick();
     }
 
     void performAction()
     {
+        if (currentAction.data.attachable)
+        {
+            controller.updateRotator(currentAction.data.angularSpeed);
+        }
+        else
+        {
+            controller.deactivateRotator();
+        }
+        actionTimer.activate();
+        performedAction = true;
         currentAction.performAction();
+    }
+
+    void activateRecoveryTimer()
+    {
+        controller.setRecoverTimer(currentAction.data.recoverDuration);
     }
 
     public override void onExit()
     {
         currentAction = null;
+        controller.resetRotator();
     }
 }
 
@@ -146,19 +170,32 @@ public class BossDeadState : BaseState
 public class BasicTimer
 {
     private float elapsed;
+    private bool isActivated = false;
 
     public bool IsFinished(float duration)
     {
         return elapsed >= duration;
     }
 
+    public void activate()
+    {
+        isActivated = true;
+    }
+
+    public void deactivate()
+    {
+        isActivated = false;
+    }
+
     public void Tick()
     {
+        if(!isActivated) return;
         elapsed += Time.deltaTime;
     }
 
     public void Reset()
     {
+        deactivate();
         elapsed = 0f;
     }
 }

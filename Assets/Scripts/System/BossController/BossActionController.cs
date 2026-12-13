@@ -66,20 +66,28 @@ public class BossActionController : MonoBehaviour
         return selectedAction;
     }
 
-    internal void spawnProjectile(GameObject projectile)
+    internal void spawnProjectile(BossActionData data)
     {
         Vector2 direction = (controller.target.position - transform.position).normalized;
 
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
-            Debug.Log("Direction of attack " + direction + ", and angle " + angle);
+            // Debug.Log("Direction of attack " + direction + ", and angle " + angle);
 
-        Instantiate(
-            projectile,
+        GameObject obj = Instantiate(
+            data.projectile,
             firePoint.position,
-            Quaternion.Euler(0f, 0f, angle)
+            Quaternion.Euler(0f, 0f, angle),
+            data.attachable ? firePoint : null
         );
+        
+        if (data.attachable)
+        {
+            obj.transform.localPosition = data.localPos;
+        }
 
+        ExpirationTime expTime = obj.GetComponent<ExpirationTime>();
+        expTime.setTimeToLive(data.timeToLive);
     }
 
     internal float getMaxRange()

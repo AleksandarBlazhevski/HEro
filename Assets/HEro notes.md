@@ -17,13 +17,8 @@
 
 **Topka boss**
 - Chase animation
-- Plasma attack
-- - Set up charge up animation
-- - Attack animation
 
 **Boss system**
-
-- Chase if loss of LOS
 
 - Reuse boss system for other units
 
@@ -33,6 +28,9 @@
 - Action takes angle in consideration
 - Linking actions
 
+**BUGS**
+
+- Boss does not chase if loss of LOS
 
 
 *Legend*

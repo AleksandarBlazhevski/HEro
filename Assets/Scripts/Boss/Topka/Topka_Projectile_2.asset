@@ -20,8 +20,11 @@ MonoBehaviour:
   actionDuration: 2
   recoverDuration: 2
   weigth: 1
-  preferredRange: 4
+  preferredRange: 5
   windUpName: Projectile2_wind_up
   actionName: Projectile2_attack
   projectile: {fileID: 5577520999214044805, guid: c35e15cc62121f44fb3f6698ef2eb149, type: 3}
-  shouldBossRotate: 0
+  timeToLive: 4
+  attachable: 0
+  angularSpeed: 50
+  localPos: {x: 0, y: 0}

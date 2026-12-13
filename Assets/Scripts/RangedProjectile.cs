@@ -3,7 +3,6 @@ using UnityEngine;
 public class RangedProjectile : MonoBehaviour
 {
     [SerializeField] private float speed = 4f;
-    [SerializeField] private float timeToLive = 1f;
     [SerializeField] private float damage = 20f;
     [SerializeField] private bool isBlokedByWalls = false;
     [SerializeField] private bool shouldPersist = true;
@@ -22,16 +21,6 @@ public class RangedProjectile : MonoBehaviour
     private void Start()
     {
         rb.AddForce(transform.up * speed, ForceMode2D.Impulse);
-    }
-
-    private void Update()
-    {
-        timeToLive -= Time.deltaTime;
-
-        if (timeToLive <= 0f)
-        {
-            Destroy(gameObject);
-        }
     }
 
     public void SetDamage(float newDamage)
@@ -56,6 +45,13 @@ public class RangedProjectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.gameObject.CompareTag("Collapsable"))
+        {
+            Debug.Log($"Trigger on {collision.gameObject.name}");
+            collision.GetComponent<Shield>().takeDamage(damage);
+            Destroy(gameObject);
+        }
+
         if (collision.gameObject.CompareTag(target))
         {
             Unit unit = collision.gameObject.GetComponent<Unit>();
